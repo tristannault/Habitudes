@@ -355,6 +355,7 @@ function detail(){
   const notes=Object.keys(h.logs).filter(k=>h.logs[k].n).sort().reverse().slice(0,10);
   app.innerHTML=`<div class="row"><button data-tab="home">‹ Retour</button><span class="grow"></span><button id="edit">Modifier</button></div>
   <h1 style="margin-top:14px">${esc(h.name)}</h1>
+  ${h.desc?.trim()?`<p style="white-space:pre-line;overflow-wrap:anywhere;margin:4px 0 8px">${esc(h.desc.trim())}</p>`:""}
   <div class="mut">${freqText(h)}${h.minutes?" · "+h.minutes+" min":""} · série : ${streak(h)} ${unit(h,streak(h))} · record ${record(h)}</div>
   ${goalBlock(h)}
   ${isPaused(h)?'<div class="panel"><b>En pause</b><div class="mut">Rien n\'est compté comme manqué pendant la pause.</div><p><button class="primary" id="resume">Reprendre</button></p></div>':""}
@@ -413,6 +414,7 @@ function edit(){
   app.innerHTML=`<div class="row"><button id="cancel">Annuler</button><span class="grow"></span><button class="primary" id="save">Enregistrer</button></div>
   <h1 style="margin-top:14px">${isNew?"Nouvelle habitude":"Réglages"}</h1><div id="err"></div>
   <label for="name">Nom</label><input id="name" data-f="name" value="${esc(f.name)}" maxlength="40" placeholder="ex. Méditer">
+  <label for="desc">Commentaire ou explication (facultatif)</label><textarea id="desc" data-f="desc" rows="3" maxlength="300" placeholder="ex. 10 minutes au réveil, avant le petit-déjeuner">${esc(f.desc||"")}</textarea>
   <label for="type">Fréquence</label><select id="type" data-f="type">${[["daily","Tous les jours"],["days","Certains jours de la semaine"],["week","X fois par semaine"],["month","X fois par mois"]].map(([k,l])=>`<option value="${k}" ${f.type===k?"selected":""}>${l}</option>`).join("")}</select>
   ${f.type==="days"?`<label>Jours</label><div class="row">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map((l,i)=>`<button class="${f.days.includes(i)?"on":""}" data-wd="${i}">${l}</button>`).join("")}</div>`:""}
   ${flex(f)?`<label for="times">Nombre de fois</label><input id="times" data-f="times" type="number" inputmode="numeric" min="1" max="${f.type==="week"?7:28}" value="${esc(f.times)}">
